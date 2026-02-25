@@ -2,6 +2,7 @@ pub mod types;
 pub mod routing;
 pub mod crypto;
 pub mod error;
+pub mod transaction;
 
 pub use types::*;
 pub use routing::Router;
