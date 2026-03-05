@@ -3,6 +3,7 @@ pub mod routing;
 pub mod crypto;
 pub mod error;
 pub mod transaction;
+pub mod swap;
 
 pub use types::*;
 pub use routing::Router;
