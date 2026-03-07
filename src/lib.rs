@@ -4,6 +4,7 @@ pub mod crypto;
 pub mod error;
 pub mod transaction;
 pub mod swap;
+pub mod mev;
 
 pub use types::*;
 pub use routing::Router;
