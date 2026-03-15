@@ -26,6 +26,11 @@ uuid = { version = "1.6", features = ["v4"] }
 
 [dev-dependencies]
 tokio-test = "0.4"
+criterion = "0.5"
+
+[[bench]]
+name = "routing_bench"
+harness = false
 
 [lib]
 name = "solana_privacy"
