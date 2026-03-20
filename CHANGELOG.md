@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Multi-hop privacy routing engine
+- Swap aggregator integration
+- MEV protection via Jito bundles
+- Token risk assessment layer
+- Honeypot detection
+- TypeScript client SDK
+- Wallet adapter support
+- Balance management utilities
+- Performance benchmarks
+- Comprehensive test suite
+
+### Changed
+- Improved cryptographic primitives
+- Enhanced error handling
+- Optimized routing performance
+
+## [0.1.0] - 2026-03-19
+
+### Added
+- Initial release
+- Core privacy layer implementation
+- Ephemeral address generation
+- Multi-hop transaction routing
+- SPL token support
+- Transaction builder
+- CLI binary
+- Integration tests
+- Architecture documentation
+- Usage examples
+
+### Security
+- Ed25519 keypair generation with OS CSPRNG
+- SHA-256 address derivation
+- Privacy model disclosure
+
+[Unreleased]: https://github.com/unipayy/solana-privacy-layer/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/unipayy/solana-privacy-layer/releases/tag/v0.1.0
