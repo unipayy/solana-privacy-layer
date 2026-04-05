@@ -24,6 +24,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Enhanced error handling
 - Optimized routing performance
 
+## [0.2.0] - 2026-04-05
+
+### Added
+- Comprehensive API reference documentation
+- Privacy model documentation
+- MEV protection examples
+- Risk analysis examples
+- Metrics collection and monitoring
+- Development scripts
+- Code formatting configuration
+
+### Changed
+- Improved documentation structure
+- Enhanced examples
+
 ## [0.1.0] - 2026-03-19
 
 ### Added
