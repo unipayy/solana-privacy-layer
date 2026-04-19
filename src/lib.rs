@@ -7,6 +7,7 @@ pub mod swap;
 pub mod mev;
 pub mod risk;
 pub mod monitoring;
+pub mod pool;
 
 pub use types::*;
 pub use routing::Router;
