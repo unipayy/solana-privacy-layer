@@ -1,0 +1,15 @@
+target/
+node_modules/
+.git/
+.github/
+*.md
+!README.md
+.gitignore
+.editorconfig
+examples/
+benches/
+tests/
+docs/
+scripts/
+DOCS_CONTENT.md
+github-creation-guide/
