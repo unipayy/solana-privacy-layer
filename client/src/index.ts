@@ -5,3 +5,4 @@ export { BalanceManager } from './balance';
 export { PayrollManager } from './payroll';
 export * from './types';
 export * from './constants';
+export * from './utils';
