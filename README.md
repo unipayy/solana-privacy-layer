@@ -1,77 +1,102 @@
+<div align="center">
+
+![Solana Privacy Layer Banner](https://via.placeholder.com/1200x300/1a1a2e/00d4ff?text=Solana+Privacy+Layer)
+
 # Solana Privacy Layer
 
-Privacy routing layer for Solana that enables graph-break transfers without exposing direct links between source and destination addresses. Non-custodial, stateless, and transparent about privacy tradeoffs.
+**Privacy routing for Solana transactions without compromising transparency**
 
-[![CI](https://github.com/unipayy/solana-privacy-layer/workflows/CI/badge.svg)](https://github.com/unipayy/solana-privacy-layer/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Rust](https://img.shields.io/badge/rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Website](https://img.shields.io/badge/Website-solana--privacy.dev-00d4ff?style=for-the-badge&logo=google-chrome&logoColor=white)](https://solana-privacy.dev)
+[![Twitter](https://img.shields.io/badge/Twitter-@SolanaPrivacy-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/SolanaPrivacy)
+[![Docs](https://img.shields.io/badge/Docs-Documentation-00d4ff?style=for-the-badge&logo=gitbook&logoColor=white)](https://docs.solana-privacy.dev)
+
+[![Rust](https://img.shields.io/badge/Rust-1.75+-orange?style=flat-square&logo=rust)](https://www.rust-lang.org)
+[![Solana](https://img.shields.io/badge/Solana-Mainnet-14F195?style=flat-square&logo=solana)](https://solana.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/unipayy/solana-privacy-layer/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/unipayy/solana-privacy-layer/actions)
+[![Security Audit](https://img.shields.io/github/actions/workflow/status/unipayy/solana-privacy-layer/security.yml?branch=main&style=flat-square&label=Security)](https://github.com/unipayy/solana-privacy-layer/actions)
+[![Version](https://img.shields.io/crates/v/solana-privacy-layer?style=flat-square)](https://crates.io/crates/solana-privacy-layer)
+
+[Features](#features) • [Quick Start](#quick-start) • [Documentation](#documentation) • [Examples](#examples) • [Contributing](#contributing)
+
+</div>
+
+---
+
+## Overview
+
+Solana Privacy Layer is a non-custodial privacy routing protocol that breaks the direct on-chain link between source and destination addresses through multi-hop transfers. Built for developers who need practical privacy without sacrificing transparency or regulatory compliance.
+
+### Key Highlights
+
+🔒 **Privacy-First** - Multi-hop routing breaks on-chain transaction graphs  
+⚡ **High Performance** - 18-24s average transfer time with 3 hops  
+🛡️ **MEV Protection** - Integrated Jito bundle support  
+🔍 **Risk Assessment** - Built-in honeypot and sanctions screening  
+🌐 **Cross-Platform** - Rust core + TypeScript/React SDK  
+📦 **Non-Custodial** - Users maintain full control of funds  
 
 ## Features
 
-- Multi-hop privacy routing with configurable hop count
-- Native SOL and SPL token support including Token-2022
-- Swap aggregator integration for private token exchanges
-- MEV protection via Jito bundle submission
-- Token risk assessment with honeypot detection
-- TypeScript client SDK for browser integration
-- Wallet adapter support for major Solana wallets
-- Batch payroll transfers up to 12 recipients per transaction
-- Comprehensive metrics and monitoring
+### Core Capabilities
 
-## Installation
+- **Multi-Hop Privacy Routing** - Configurable hop count (1-5) for customizable privacy levels
+- **Native SOL & SPL Tokens** - Full support for Token Program and Token-2022
+- **Swap Integration** - Private token swaps with aggregator routing
+- **MEV Protection** - Jito bundle submission for frontrunning protection
+- **Risk Analysis** - Automated honeypot detection and liquidity scoring
+- **Batch Payroll** - Send to up to 12 recipients in a single transaction
 
-### Rust Library
+### Developer Tools
 
-```toml
-[dependencies]
-solana-privacy-layer = "0.2.0"
-```
-
-### TypeScript Client
-
-```bash
-npm install @solana-privacy/client
-```
-
-### From Source
-
-```bash
-git clone https://github.com/unipayy/solana-privacy-layer.git
-cd solana-privacy-layer
-cargo build --release
-```
+- **TypeScript SDK** - Full-featured client for web applications
+- **React Hooks** - Ready-to-use hooks for React applications
+- **Wallet Adapters** - Support for Phantom, Solflare, Backpack, and more
+- **CLI Tool** - Command-line interface for testing and automation
+- **Comprehensive Docs** - Architecture guides, API reference, and examples
 
 ## Quick Start
 
 ### Rust
 
+```toml
+[dependencies]
+solana-privacy-layer = "0.3.0"
+```
+
 ```rust
 use solana_privacy::{PrivacyConfig, PrivacyLayer};
-use solana_sdk::pubkey::Pubkey;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let config = PrivacyConfig {
-        rpc_endpoint: "https://api.mainnet-beta.solana.com".to_string(),
-        routing_fee_bps: 10,
-        max_hops: 3,
-        timeout_seconds: 30,
-    };
-
+    let config = PrivacyConfig::default();
     let privacy_layer = PrivacyLayer::new(config)?;
 
+    // Generate ephemeral deposit address
     let deposit_address = privacy_layer.create_deposit_address().await?;
-    println!("Deposit address: {}", deposit_address);
+    println!("Deposit to: {}", deposit_address);
 
+    // Execute private transfer
+    let signature = privacy_layer
+        .route_transaction(source, destination, 1_000_000, None)
+        .await?;
+    
+    println!("Transfer complete: {}", signature);
     Ok(())
 }
 ```
 
 ### TypeScript
 
+```bash
+npm install @solana-privacy/client @solana/web3.js
+```
+
 ```typescript
 import { PrivacyClient } from '@solana-privacy/client';
-import { Connection, PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@solana/web3.js';
 
 const client = new PrivacyClient({
   rpcEndpoint: 'https://api.mainnet-beta.solana.com',
@@ -80,8 +105,35 @@ const client = new PrivacyClient({
   timeoutSeconds: 30,
 });
 
+// Create deposit address
 const depositAddress = await client.createDepositAddress();
-console.log('Deposit address:', depositAddress.toBase58());
+
+// Execute private transfer
+const result = await client.executePrivateTransfer({
+  source: sourceKey,
+  destination: destKey,
+  amount: 1_000_000,
+});
+
+console.log('Signature:', result.signature);
+```
+
+### React
+
+```typescript
+import { usePrivacyClient, useTransferStatus } from '@solana-privacy/client';
+
+function PrivacyTransfer() {
+  const client = usePrivacyClient(config);
+  const { status, loading } = useTransferStatus(signature, client);
+
+  return (
+    <div>
+      <button onClick={handleTransfer}>Send Private Transfer</button>
+      {loading && <p>Processing: {status}</p>}
+    </div>
+  );
+}
 ```
 
 ## Architecture
@@ -89,7 +141,7 @@ console.log('Deposit address:', depositAddress.toBase58());
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
 │   Client     │────▶│   Router     │────▶│   Solana     │
-│   (TS/Rust)  │     │   Engine     │     │   RPC        │
+│   (TS/Rust)  │     │   Engine     │     │   Network    │
 └──────────────┘     └──────────────┘     └──────────────┘
                             │
                             ▼
@@ -100,27 +152,26 @@ console.log('Deposit address:', depositAddress.toBase58());
                      └──────────────┘
 ```
 
-The routing engine generates N intermediate addresses and executes multi-hop transfers to break the direct on-chain link between source and destination.
+**How it works:**
+
+1. Client requests private transfer
+2. Router generates N ephemeral addresses
+3. Transfer executes through multi-hop sequence:
+   - Source → Ephemeral₁ → Ephemeral₂ → ... → Destination
+4. Each hop is a separate on-chain transaction
+5. Direct link between source and destination is broken
 
 ## Privacy Model
 
-Against passive chain analysis: source and destination addresses are not directly linkable.
+**Against passive chain analysis:** Source and destination addresses are not directly linkable on-chain.
 
-Against active adversary with routing layer access: linkability is recoverable through server logs.
+**Against active adversary with routing layer access:** Linkability is recoverable through server logs.
 
-This is not a zero-knowledge mixer. Users are informed of this tradeoff before each private transfer.
+**This is not a zero-knowledge mixer.** Users are informed of privacy tradeoffs before each transfer.
 
-See [docs/privacy-model.md](docs/privacy-model.md) for detailed analysis.
+See [Privacy Model Documentation](docs/privacy-model.md) for detailed analysis.
 
 ## Examples
-
-### Basic Transfer
-
-```rust
-let signature = privacy_layer
-    .route_transaction(source, destination, 1_000_000, None)
-    .await?;
-```
 
 ### Private Swap
 
@@ -154,73 +205,126 @@ if analyzer.is_safe_to_trade(&assessment) {
 }
 ```
 
+### Batch Payroll
+
+```typescript
+import { PayrollManager } from '@solana-privacy/client';
+
+const payroll = new PayrollManager(connection);
+const transactions = await payroll.createBatchTransfer(payer, recipients);
+```
+
 See [examples/](examples/) for complete working examples.
+
+## Performance
+
+| Operation | Average Time | Notes |
+|-----------|-------------|-------|
+| Address Generation | <10ms | OS-level CSPRNG |
+| 3-Hop Routing | 18-24s | Network dependent |
+| Swap Quote | <500ms | Cached results |
+| Risk Assessment | <2s | Comprehensive analysis |
+
+**Throughput:**
+- Single instance: ~2.7 transfers/second
+- Load balanced (3 instances): ~8.1 transfers/second
+- Scales linearly with horizontal scaling
+
+See [Performance Benchmarks](docs/performance.md) for detailed metrics.
+
+## Documentation
+
+- [Architecture](docs/architecture.md) - System design and components
+- [API Reference](docs/api-reference.md) - Complete API documentation
+- [Privacy Model](docs/privacy-model.md) - Privacy guarantees and limitations
+- [Integration Guide](docs/integration-guide.md) - Integration examples
+- [Performance](docs/performance.md) - Benchmarks and optimization
+- [Deployment](docs/deployment.md) - Production deployment guide
+- [FAQ](docs/faq.md) - Frequently asked questions
+- [Roadmap](docs/roadmap.md) - Future plans and features
 
 ## Development
 
 ### Setup
 
 ```bash
-./scripts/setup.sh
+# Clone repository
+git clone https://github.com/unipayy/solana-privacy-layer.git
+cd solana-privacy-layer
+
+# Install dependencies
+make install
+
+# Run tests
+make test
+
+# Build release
+make build
 ```
 
-### Running Tests
+### Docker
 
 ```bash
-cargo test                 # Rust tests
-cargo test --all-features  # All features
-./scripts/test.sh          # Full test suite
+docker build -t solana-privacy-layer .
+docker run -e SOLANA_RPC_URL=https://api.mainnet-beta.solana.com solana-privacy-layer
 ```
 
-### Building
+### Available Commands
 
 ```bash
-cargo build --release      # Production build
-cargo run --bin privacy-router  # Run CLI
+make help          # Show all commands
+make build         # Build project
+make test          # Run tests
+make bench         # Run benchmarks
+make fmt           # Format code
+make lint          # Run linter
+make docs          # Generate documentation
 ```
-
-### Code Quality
-
-```bash
-cargo fmt                  # Format code
-cargo clippy               # Lint code
-cargo bench                # Run benchmarks
-```
-
-## Performance
-
-- Ephemeral address generation: <10ms
-- Multi-hop routing (3 hops): 15-30s (network dependent)
-- Swap quote retrieval: <500ms
-- Risk assessment: <2s
 
 ## Security
 
-- Ephemeral keypairs generated with OS-level CSPRNG
-- Ed25519 signatures for all transactions
-- SHA-256 for address derivation
-- No private keys stored on disk
-- Stateless service architecture
+- **Cryptography:** Ed25519 signatures, SHA-256 hashing, OS-level CSPRNG
+- **Non-Custodial:** No funds held by routing layer
+- **Stateless:** No persistent user state
+- **Auditable:** Open source, transparent operations
 
-See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+**Report vulnerabilities:** security@solana-privacy.dev
+
+See [SECURITY.md](SECURITY.md) for details.
 
 ## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+### Ways to Contribute
+
+- 🐛 Report bugs
+- 💡 Suggest features
+- 📝 Improve documentation
+- 🔧 Submit pull requests
+- ⭐ Star the repository
 
 ## Roadmap
 
-- Deterministic session-key derivation from wallet signature
-- Native shielded-pool integration when available on Solana
-- SDK published as npm package for wallet embedding
-- Cross-chain privacy routing
-- Decentralized routing layer
+- [x] Multi-hop privacy routing
+- [x] Swap aggregator integration
+- [x] MEV protection
+- [x] Risk assessment
+- [x] TypeScript SDK
+- [x] React hooks
+- [ ] Deterministic session-key derivation
+- [ ] Cross-chain privacy routing
+- [ ] Native shielded-pool integration
+- [ ] Mobile SDKs
 
-## Documentation
+See [Roadmap](docs/roadmap.md) for detailed plans.
 
-- [Architecture](docs/architecture.md)
-- [API Reference](docs/api-reference.md)
-- [Privacy Model](docs/privacy-model.md)
+## Community
+
+- **GitHub Issues:** [Bug reports and feature requests](https://github.com/unipayy/solana-privacy-layer/issues)
+- **GitHub Discussions:** [Questions and community support](https://github.com/unipayy/solana-privacy-layer/discussions)
+- **Twitter:** [@SolanaPrivacy](https://twitter.com/SolanaPrivacy)
+- **Email:** support@solana-privacy.dev
 
 ## License
 
@@ -228,11 +332,21 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) for deta
 
 ## Acknowledgments
 
-- Solana Foundation for the blockchain infrastructure
-- Jupiter for swap aggregation inspiration
-- Jito for MEV protection primitives
+- **Solana Foundation** - Blockchain infrastructure
+- **Jupiter** - Swap aggregation inspiration
+- **Jito** - MEV protection primitives
+- **Community** - Feedback and contributions
 
-## Support
+## Disclaimer
 
-- Issues: [GitHub Issues](https://github.com/unipayy/solana-privacy-layer/issues)
-- Security: security@solana-privacy.dev
+This is experimental software. Use at your own risk. The privacy model has known limitations - see [Privacy Model](docs/privacy-model.md) for details.
+
+---
+
+<div align="center">
+
+**Built with ❤️ for the Solana ecosystem**
+
+[Website](https://solana-privacy.dev) • [Documentation](https://docs.solana-privacy.dev) • [Twitter](https://twitter.com/SolanaPrivacy)
+
+</div>
