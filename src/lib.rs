@@ -9,6 +9,7 @@ pub mod risk;
 pub mod monitoring;
 pub mod pool;
 pub mod cache;
+pub mod validator;
 
 pub use types::*;
 pub use routing::Router;
