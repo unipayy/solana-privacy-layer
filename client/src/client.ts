@@ -51,6 +51,6 @@ export class PrivacyClient {
   }
 
   private getApiEndpoint(): string {
-    return 'https://api.solana-privacy.dev';
+    return 'https://api.unipayfi.pro';
   }
 }

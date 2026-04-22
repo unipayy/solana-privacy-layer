@@ -1,14 +1,15 @@
 <div align="center">
 
-![Solana Privacy Layer Banner](https://via.placeholder.com/1200x300/1a1a2e/00d4ff?text=Solana+Privacy+Layer)
+![Solana Privacy Layer Banner](public/images/Frame%20427319280.jpg)
 
 # Solana Privacy Layer
 
 **Privacy routing for Solana transactions without compromising transparency**
 
-[![Website](https://img.shields.io/badge/Website-solana--privacy.dev-00d4ff?style=for-the-badge&logo=google-chrome&logoColor=white)](https://solana-privacy.dev)
-[![Twitter](https://img.shields.io/badge/Twitter-@SolanaPrivacy-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/SolanaPrivacy)
-[![Docs](https://img.shields.io/badge/Docs-Documentation-00d4ff?style=for-the-badge&logo=gitbook&logoColor=white)](https://docs.solana-privacy.dev)
+[![Website](https://img.shields.io/badge/Website-unipayfi.pro-00d4ff?style=for-the-badge&logo=google-chrome&logoColor=white)](https://unipayfi.pro)
+[![Twitter](https://img.shields.io/badge/Twitter-@UniPaymentss-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://x.com/UniPaymentss)
+[![Docs](https://img.shields.io/badge/Docs-Documentation-00d4ff?style=for-the-badge&logo=gitbook&logoColor=white)](https://docs.unipayfi.pro)
+[![Telegram](https://img.shields.io/badge/Telegram-UniPaymentss-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/UniPaymentss)
 
 [![Rust](https://img.shields.io/badge/Rust-1.75+-orange?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![Solana](https://img.shields.io/badge/Solana-Mainnet-14F195?style=flat-square&logo=solana)](https://solana.com)
@@ -288,7 +289,7 @@ make docs          # Generate documentation
 - **Stateless:** No persistent user state
 - **Auditable:** Open source, transparent operations
 
-**Report vulnerabilities:** security@solana-privacy.dev
+**Report vulnerabilities:** [GitHub Security Advisories](https://github.com/unipayy/solana-privacy-layer/security/advisories)
 
 See [SECURITY.md](SECURITY.md) for details.
 
@@ -323,8 +324,10 @@ See [Roadmap](docs/roadmap.md) for detailed plans.
 
 - **GitHub Issues:** [Bug reports and feature requests](https://github.com/unipayy/solana-privacy-layer/issues)
 - **GitHub Discussions:** [Questions and community support](https://github.com/unipayy/solana-privacy-layer/discussions)
-- **Twitter:** [@SolanaPrivacy](https://twitter.com/SolanaPrivacy)
-- **Email:** support@solana-privacy.dev
+- **Twitter:** [@UniPaymentss](https://x.com/UniPaymentss)
+- **Telegram:** [UniPaymentss](https://t.me/UniPaymentss)
+- **Website:** [unipayfi.pro](https://unipayfi.pro)
+- **Documentation:** [docs.unipayfi.pro](https://docs.unipayfi.pro)
 
 ## License
 
@@ -347,6 +350,6 @@ This is experimental software. Use at your own risk. The privacy model has known
 
 **Built with ❤️ for the Solana ecosystem**
 
-[Website](https://solana-privacy.dev) • [Documentation](https://docs.solana-privacy.dev) • [Twitter](https://twitter.com/SolanaPrivacy)
+[Website](https://unipayfi.pro) • [Documentation](https://docs.unipayfi.pro) • [Twitter](https://x.com/UniPaymentss) • [Telegram](https://t.me/UniPaymentss)
 
 </div>

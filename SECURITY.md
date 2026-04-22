@@ -15,8 +15,8 @@ We take security vulnerabilities seriously. Please follow responsible disclosure
 DO NOT create public GitHub issues for security vulnerabilities.
 
 Report via:
-- Email: security@solana-privacy.dev
 - GitHub Security Advisory (private vulnerability reporting)
+- Create a private security advisory at: [github.com/unipayy/solana-privacy-layer/security/advisories](https://github.com/unipayy/solana-privacy-layer/security/advisories)
 
 ### What to Include
 
@@ -89,5 +89,5 @@ This is not a zero-knowledge mixer. Users are informed of this tradeoff before e
 
 ## Contact
 
-Security concerns: security@solana-privacy.dev
-General questions: support@solana-privacy.dev
+Security concerns: [GitHub Security Advisories](https://github.com/unipayy/solana-privacy-layer/security/advisories)
+General questions: [GitHub Discussions](https://github.com/unipayy/solana-privacy-layer/discussions)

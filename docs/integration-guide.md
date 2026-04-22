@@ -329,5 +329,5 @@ app.use((req, res, next) => {
 
 For integration help:
 - GitHub Issues: Technical questions
-- Email: support@solana-privacy.dev
-- Documentation: [docs/](.)
+- GitHub Discussions: Community support
+- Documentation: [docs.unipayfi.pro](https://docs.unipayfi.pro)

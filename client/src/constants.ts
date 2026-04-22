@@ -17,7 +17,7 @@ export const TOKEN_2022_PROGRAM_ID = new PublicKey(
 
 // API endpoints
 export const DEFAULT_RPC_ENDPOINT = 'https://api.mainnet-beta.solana.com';
-export const PRIVACY_API_ENDPOINT = 'https://api.solana-privacy.dev';
+export const PRIVACY_API_ENDPOINT = 'https://api.unipayfi.pro';
 
 // Configuration defaults
 export const DEFAULT_ROUTING_FEE_BPS = 10;

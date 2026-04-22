@@ -121,7 +121,7 @@ Not yet. This is experimental software. Use at your own risk.
 
 ### How do I report a security issue?
 
-Email: security@solana-privacy.dev
+Use GitHub Security Advisories: [github.com/unipayy/solana-privacy-layer/security/advisories](https://github.com/unipayy/solana-privacy-layer/security/advisories)
 
 Do not create public GitHub issues for security vulnerabilities.
 
@@ -208,11 +208,12 @@ Network congestion. Try during off-peak hours or increase timeout.
 
 - GitHub Issues: Bug reports and feature requests
 - GitHub Discussions: Questions and community support
-- Email: support@solana-privacy.dev
+- Telegram: [t.me/UniPaymentss](https://t.me/UniPaymentss)
+- Website: [unipayfi.pro](https://unipayfi.pro)
 
 ### Is there a Discord?
 
-Not yet. Follow development on GitHub.
+Not currently. Join our Telegram community at [t.me/UniPaymentss](https://t.me/UniPaymentss) for discussions and support.
 
 ### Can I contribute?
 
