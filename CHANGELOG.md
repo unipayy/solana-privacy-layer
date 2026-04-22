@@ -24,6 +24,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Enhanced error handling
 - Optimized routing performance
 
+## [0.3.0] - 2026-04-22
+
+### Added
+- Address pool for efficient resource management
+- In-memory caching layer with TTL support
+- React hooks for privacy operations
+- Monitoring and batch payroll examples
+- Performance benchmarks documentation
+- Docker support with multi-stage builds
+- Makefile for development workflows
+- Comprehensive FAQ documentation
+- Additional test coverage for MEV and risk modules
+
+### Changed
+- Improved resource management
+- Enhanced caching strategies
+- Better developer experience
+
 ## [0.2.0] - 2026-04-05
 
 ### Added
