@@ -14,6 +14,7 @@ pub mod validator;
 pub use types::*;
 pub use routing::Router;
 pub use error::{PrivacyError, Result};
+pub use validator::TransactionValidator;
 
 use solana_sdk::pubkey::Pubkey;
 
